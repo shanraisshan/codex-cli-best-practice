@@ -17,6 +17,18 @@ enabled_tools = ["search"]
 
 For stdio, `env_vars` forwards named environment variables from the parent process. For Streamable HTTP, use `bearer_token_env_var` or authenticate using `codex mcp login <name>` when the server supports OAuth. Keep actual secrets out of checked-in TOML.
 
+### Worked Example: Floo (Streamable HTTP)
+
+Floo is a remote Streamable HTTP server, so it uses the same shape as `internal_docs` above: a `url` plus a `bearer_token_env_var`, with no local command to run.
+
+```toml
+[mcp_servers.floo]
+url = "https://api.getfloo.com/mcp"
+bearer_token_env_var = "FLOO_KEY"
+```
+
+Set `FLOO_KEY` to your Floo API key in the environment before starting Codex, and keep the key itself out of checked-in TOML. The 40 Floo tools let Codex build and run production web apps on Floo: hosting, Postgres, auth, scheduled jobs, and storage, all managed through MCP. See the [Floo MCP guide](https://getfloo.com/docs/guides/mcp) for setup and the full tool list.
+
 ## Manage Access
 
 - Use `codex mcp list` or `/mcp` to inspect configured servers. Use `codex mcp add --help` for supported connection flags.
